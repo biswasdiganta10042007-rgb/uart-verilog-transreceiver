@@ -63,7 +63,7 @@ module rx_block(
                         end
                     end
                     STOP: begin
-                        if (tick_count == 15) begin // Wait out the full stop bit duration
+                        if (tick_count == 15) begin 
                             tick_count <= 0;
                             state      <= IDLE;
                         end else begin
@@ -118,7 +118,7 @@ module tx_block(
                         if (tick_count == 15) begin
                             state         <= DATATRANS;
                             tick_count    <= 0;
-                            // FIXED: Drive Bit 0 immediately and shift for Bit 1
+                            
                             tx_line       <= transmit_data[0];
                             transmit_data <= {1'b0, transmit_data[8:1]};
                         end else begin
@@ -141,7 +141,7 @@ module tx_block(
                         end
                     end
                     STOP: begin
-                        if (tick_count == 15) begin // Wait out the full stop bit duration
+                        if (tick_count == 15) begin 
                             tick_count <= 0;
                             state      <= IDLE;
                         end else begin
@@ -168,7 +168,7 @@ module baud_gen(
             counter <= 0;
             stick   <= 1'b0;
         end else begin
-            // FIXED: 650 for 9600 baud on a 100 MHz clock (651 ticks: 0 to 650)
+        
             if (counter == 650) begin
                 counter <= 0;
                 stick   <= 1'b1;
