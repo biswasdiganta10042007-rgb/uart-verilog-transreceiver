@@ -181,7 +181,7 @@ This repository documents the current RTL implementation. Possible future improv
 
 ## Author
 
-**[Your Name]**
+**Diganta Biswas**
 
 Electronics and Communication Engineering
 
